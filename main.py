@@ -6,6 +6,32 @@ def gcd(a, b):
         return b
     else:
         return gcd(b%a,a)
+
+def modular_inverse(e, phi):
+    old_r = phi
+    r=e
+
+    old_s=0
+    s=1
+
+    while r != 0:
+        q= old_r//r
+        new_r = old_r%r
+        new_s = old_s -(q*s)
+
+        old_r = r
+        r = new_r
+
+        old_s = s
+        s = new_s
+
+    if old_r != 1:
+        return None
+    return old_s % phi       
+
+
+        
+
     
 p=5
 q=11
@@ -14,7 +40,8 @@ n=p*q
 phi = (p-1)*(q-1)
 
 e=3
-d=27
+d= modular_inverse(e, phi)
+
 while True:
     try:
         message=int(input("enter a number: "))
@@ -24,6 +51,7 @@ while True:
             print("invalid message!! enter a number from 0 to ",n-1)
     except ValueError:
         print("invalid message!! enter a number")
+
 #encryption
 ciphertext = modular_exponentiation(message, e, n)
 
