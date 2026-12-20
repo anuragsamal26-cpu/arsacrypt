@@ -10,7 +10,7 @@ phi = (p-1)*(q-1)
 e=3
 d=27
 
-message = 7
+message = int(input("enter your message number: "))
 
 #encryption
 ciphertext = modular_exponentiation(message, e, n)
