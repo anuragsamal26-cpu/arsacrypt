@@ -9,9 +9,15 @@ phi = (p-1)*(q-1)
 
 e=3
 d=27
-
-message = int(input("enter your message number: "))
-
+while True:
+    try:
+        message=int(input("enter a number: "))
+        if 0<= message <n:
+            break
+        else:
+            print("invalid message!! enter a number from 0 to ",n-1)
+    except ValueError:
+        print("invalid message!! enter a number")
 #encryption
 ciphertext = modular_exponentiation(message, e, n)
 
