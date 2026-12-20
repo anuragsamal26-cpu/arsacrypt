@@ -1,6 +1,12 @@
 def modular_exponentiation (base, exponent, modulus):
     return pow(base, exponent, modulus)
 
+def gcd(a, b):
+    if a==0:
+        return b
+    else:
+        return gcd(b%a,a)
+    
 p=5
 q=11
 
@@ -30,3 +36,4 @@ print("private key:", (d, n))
 print("Original message:", message)
 print("Encrypted message:", ciphertext)
 print("Decrypted message:", decrypted_message)
+print("gcd of e and phi:", gcd(e,phi))
