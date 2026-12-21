@@ -41,9 +41,24 @@ def is_prime(a):
         if a%i==0:
             return False
     return True
-p=5
-q=11
 
+
+while True:
+    p=int(input("enter a prime number: "))
+
+    if is_prime(p):
+        break
+    else:
+        print("invalid number!!")
+
+while True:
+    q=int(input("enter a prime number: "))
+
+    if is_prime(q):
+        break
+    else:
+        print("invalid number!!")
+        
 n=p*q
 phi = (p-1)*(q-1)
 
