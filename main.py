@@ -34,8 +34,13 @@ def public_exponent_generator(phi):
         if gcd(e, phi)==1 :
             return e
         
-
-    
+def is_prime(a):
+    if a<2:
+        return False
+    for i in range(2, a):
+        if a%i==0:
+            return False
+    return True
 p=5
 q=11
 
