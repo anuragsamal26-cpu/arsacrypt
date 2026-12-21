@@ -29,7 +29,10 @@ def modular_inverse(e, phi):
         return None
     return old_s % phi       
 
-
+def public_exponent_generator(phi):
+    for e in range(2, phi):
+        if gcd(e, phi)==1 :
+            return e
         
 
     
@@ -39,7 +42,7 @@ q=11
 n=p*q
 phi = (p-1)*(q-1)
 
-e=3
+e= public_exponent_generator(phi)
 d= modular_inverse(e, phi)
 
 while True:
