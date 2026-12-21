@@ -42,6 +42,12 @@ def is_prime(a):
             return False
     return True
 
+def generate_keys(p, q):
+    n=p*q
+    phi = (p-1)*(q-1)
+    e= public_exponent_generator(phi)
+    d= modular_inverse(e, phi)
+    return (e, n), (d, n)
 
 while True:
     p=int(input("enter a prime number: "))
@@ -58,7 +64,7 @@ while True:
         break
     else:
         print("invalid number!!")
-        
+
 n=p*q
 phi = (p-1)*(q-1)
 
@@ -75,6 +81,8 @@ while True:
     except ValueError:
         print("invalid message!! enter a number")
 
+public_key, private_key = generate_keys(p, q)
+
 #encryption
 ciphertext = modular_exponentiation(message, e, n)
 
@@ -82,8 +90,8 @@ ciphertext = modular_exponentiation(message, e, n)
 decrypted_message = modular_exponentiation(ciphertext, d, n)
 
 print("RSA learning example:")
-print("public key:", (e, n))
-print("private key:", (d, n))
+print("public key:", public_key)
+print("private key:", private_key)
 print("Original message:", message)
 print("Encrypted message:", ciphertext)
 print("Decrypted message:", decrypted_message)
