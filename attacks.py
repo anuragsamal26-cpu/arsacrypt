@@ -27,8 +27,22 @@ def gcd(a,b):
         return a
     else:
         return gcd(b,a%b)
-   
+    
+def pollards_rho(n):
+    x=2
+    y=2
+    while True:
+     x = pow(x**2 +1 , 1, n)
+     y = pow(y**2 +1,1,n)
+     y = pow(y**2 +1,1,n)
+     f= gcd(abs(x-y),n)
+     if 1<f<n:
+         return f, n//f
+    
+  
+           
                  
 print(trial_division(77))
 print(trial_division(143))
 print(fermat_factorisation(221))
+print(pollards_rho(323))
