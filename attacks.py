@@ -20,7 +20,15 @@ def fermat_factorisation(n):
        b = (a**2 -n) ** 0.5
        if b-int(b)==0:
            return int(a+b) , int(a-b)
-       a= a+1        
+       a= a+1  
+
+def gcd(a,b):
+    if b==0:
+        return a
+    else:
+        return gcd(b,a%b)
+   
+                 
 print(trial_division(77))
 print(trial_division(143))
 print(fermat_factorisation(221))
