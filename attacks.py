@@ -31,13 +31,18 @@ def gcd(a,b):
 def pollards_rho(n):
     x=2
     y=2
+    c=1
     while True:
-     x = pow(x**2 +1 , 1, n)
-     y = pow(y**2 +1,1,n)
-     y = pow(y**2 +1,1,n)
+     x = pow(x**2 +c , 1, n)
+     y = pow(y**2 +c,1,n)
+     y = pow(y**2 +c,1,n)
      f= gcd(abs(x-y),n)
      if 1<f<n:
          return f, n//f
+     elif f==n:
+         c =c+1
+         x=2
+         y=2
     
   
            
