@@ -43,11 +43,18 @@ def pollards_rho(n):
          c =c+1
          x=2
          y=2
-    
-  
+
+def shared_prime(n1, n2):
+    common_factor = gcd(n1, n2)
+    if 1< common_factor <n1 and common_factor< n2 :
+
+       factors_1 = ( common_factor , n1//common_factor)
+       factors_2 = ( common_factor, n2//common_factor)
+       return factors_1, factors_2
            
                  
 print(trial_division(77))
 print(trial_division(143))
 print(fermat_factorisation(221))
 print(pollards_rho(323))
+print(shared_prime(91, 77))
