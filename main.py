@@ -7,27 +7,10 @@ def gcd(a, b):
     else:
         return gcd(b%a,a)
 
-def modular_inverse(e, phi):
-    old_r = phi
-    r=e
-
-    old_s=0
-    s=1
-
-    while r != 0:
-        q= old_r//r
-        new_r = old_r%r
-        new_s = old_s -(q*s)
-
-        old_r = r
-        r = new_r
-
-        old_s = s
-        s = new_s
-
-    if old_r != 1:
-        return None
-    return old_s % phi       
+def modular_inverse(base, modulus):
+    if(gcd(base, modulus)) ==1:
+        return pow(base, -1, modulus)
+    return None    
 
 def public_exponent_generator(phi):
     for e in range(2, phi):
